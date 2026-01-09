@@ -1,3 +1,25 @@
 ﻿@inherits LayoutComponentBase
+@inject IJSRuntime JS
 
-@Body
+<div class="page">
+    <main>
+        @Body
+    </main>
+</div>
+
+@code{
+    private IJSObjectReference? module;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        try
+        {
+            module = await JS.InvokeAsync<IJSObjectReference>("import", "./test.js");
+        }
+        catch (Exception ex)
+        {
+            Console.Write(ex.Message);
+            throw;
+        }
+    }
+}

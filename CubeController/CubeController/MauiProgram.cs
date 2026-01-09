@@ -21,6 +21,7 @@ namespace CubeController
     		builder.Logging.AddDebug();
 #endif
 
+
             return builder.Build();
         }
     }
